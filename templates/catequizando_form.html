@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}{% if c %}Editar{% else %}Nuevo{% endif %} Catequizando{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">{% if c %}Editar{% else %}Registrar nuevo{% endif %} catequizando</h5>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('lista_catequizados') }}"><i class="bi bi-arrow-left"></i> Volver</a>
+  </div>
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input class="form-control" name="nombre" required value="{{ c.nombreCatequizando if c else '' }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Apellido <span class="text-danger">*</span></label>
+        <input class="form-control" name="apellido" required value="{{ c.apellidoCatequizando if c else '' }}">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Fecha Nacimiento <span class="text-danger">*</span></label>
+        <input class="form-control" type="date" name="fechaNacimiento" required value="{{ c.fechaNacimientoCatequizando if c else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Género</label>
+        <select class="form-select" name="genero">
+          <option value="">--</option>
+          <option {% if c and c.genero == 'M' %}selected{% endif %} value="M">Masculino</option>
+          <option {% if c and c.genero == 'F' %}selected{% endif %} value="F">Femenino</option>
+          <option {% if c and c.genero == 'O' %}selected{% endif %} value="O">Otro</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Teléfono</label>
+        <input class="form-control" name="telefono" value="{{ c.telefonoCatequizando if c else '' }}">
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Dirección</label>
+        <input class="form-control" name="direccion" value="{{ c.direccionCatequizando if c else '' }}">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Email <span class="text-danger">*</span></label>
+        <input class="form-control" type="email" name="email" required value="{{ c.emailCatequizando if c else '' }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Estado</label>
+        <select class="form-select" name="estado">
+          <option value="Activo" {% if c and c.estado == 'Activo' %}selected{% endif %}>Activo</option>
+          <option value="Inactivo" {% if c and c.estado == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Nombre Padre</label>
+        <input class="form-control" name="nombrePadre" value="{{ c.nombrePadre if c else '' }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Nombre Madre</label>
+        <input class="form-control" name="nombreMadre" value="{{ c.nombreMadre if c else '' }}">
+      </div>
+
+      <div class="col-12 d-flex justify-content-end">
+        <button class="btn btn-secondary me-2" type="reset">Limpiar</button>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i> Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

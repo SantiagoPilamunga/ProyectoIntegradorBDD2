@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - Proyecto Integrador{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h3 class="card-title mb-2">Bienvenido al sistema catequético</h3>
+        <p class="text-muted mb-0">
+          Usa la interfaz para administrar catequizados, inscripciones, evaluaciones y certificados.
+          En la barra superior puedes crear un nuevo registro o listar los existentes.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <a href="{{ url_for('nuevo_catequizando') }}" class="text-decoration-none">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex align-items-center">
+              <i class="bi bi-person-plus display-6 text-primary me-3"></i>
+              <div>
+                <h6 class="mb-0">Registrar catequizando</h6>
+                <p class="small text-muted mb-0">Formulario para crear un nuevo registro.</p>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <a href="{{ url_for('lista_catequizados') }}" class="text-decoration-none">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex align-items-center">
+              <i class="bi bi-people display-6 text-success me-3"></i>
+              <div>
+                <h6 class="mb-0">Ver catequizados</h6>
+                <p class="small text-muted mb-0">Listado y gestión (editar / eliminar).</p>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header">
+        Información rápida
+      </div>
+      <div class="card-body small text-muted">
+        <ul>
+          <li>Base: <strong>{{ config.DB_NAME_RAW if config is defined else 'ProyectoIntegrador' }}</strong></li>
+          <li>Servidor: <strong>{{ config.DB_SERVER_RAW if config is defined else '' }}</strong></li>
+          <li>Usuario app: <strong>{{ config.DB_USER_RAW if config is defined else '' }}</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">Sugerencia</h6>
+        <p class="small text-muted mb-0">Para producción usa un usuario con permisos mínimos (projectconsultor) y habilita HTTPS.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

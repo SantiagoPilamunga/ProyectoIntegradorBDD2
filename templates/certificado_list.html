@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Certificados</h4>
+  <a class="btn btn-primary" href="{{ url_for('nuevo_certificado') }}">Nuevo</a>
+</div>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Fecha Emisión</th>
+      <th>Número</th>
+      <th>Catequizando</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c, i, cq in data %}
+    <tr>
+      <td>{{ c.certificadoId }}</td>
+      <td>{{ c.fechaEmision }}</td>
+      <td>{{ c.numeroCertificado }}</td>
+      <td>{{ cq.nombreCatequizando }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning"
+           href="{{ url_for('editar_certificado', id=c.certificadoId) }}">Editar</a>
+        <form method="post"
+              action="{{ url_for('eliminar_certificado', id=c.certificadoId) }}"
+              style="display:inline"
+              onsubmit="return confirm('¿Eliminar certificado?');">
+          <button class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

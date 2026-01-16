@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}
+  {% if n %}Editar{% else %}Nuevo{% endif %} Nivel
+{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">
+      {% if n %}Editar{% else %}Registrar nuevo{% endif %} nivel
+    </h5>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('lista_niveles') }}">
+      <i class="bi bi-arrow-left"></i> Volver
+    </a>
+  </div>
+
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">
+          Nombre <span class="text-danger">*</span>
+        </label>
+        <input class="form-control"
+               name="nombre"
+               required
+               value="{{ n.nombreNivel if n else '' }}">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-control"
+                  name="descripcion">{{ n.descripcion if n else '' }}</textarea>
+      </div>
+
+      <div class="text-end">
+        <button class="btn btn-primary">
+          <i class="bi bi-save"></i> Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

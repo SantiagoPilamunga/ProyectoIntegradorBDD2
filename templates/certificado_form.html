@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+
+  <label>Fecha de Emisión</label>
+  <input type="date"
+         name="fechaEmision"
+         class="form-control mb-2"
+         value="{{ c.fechaEmision if c else '' }}"
+         required>
+
+  <label>Número de Certificado</label>
+  <input type="text"
+         name="numeroCertificado"
+         class="form-control mb-2"
+         value="{{ c.numeroCertificado if c else '' }}"
+         required>
+
+  <label>Inscripción</label>
+  <select name="inscripcion" class="form-control mb-3" required>
+    {% for i, cq in inscripciones %}
+      <option value="{{ i.inscripcionId }}"
+        {% if c and c.Inscripcion_inscripcionId == i.inscripcionId %}selected{% endif %}>
+        {{ cq.nombreCatequizando }} - Inscripción {{ i.inscripcionId }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('lista_certificados') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

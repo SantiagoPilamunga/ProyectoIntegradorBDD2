@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Sacramentos</h4>
+  <a class="btn btn-primary" href="{{ url_for('nuevo_sacramento') }}">Nuevo</a>
+</div>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tipo</th>
+      <th>Fecha</th>
+      <th>Lugar</th>
+      <th>Padrinos</th>
+      <th>Catequizando</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s, c in data %}
+    <tr>
+      <td>{{ s.sacramentoId }}</td>
+      <td>{{ s.tipo }}</td>
+      <td>{{ s.fechaSacramento }}</td>
+      <td>{{ s.lugarSacramento }}</td>
+      <td>{{ s.padrinos }}</td>
+      <td>{{ c.nombreCatequizando }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning"
+           href="{{ url_for('editar_sacramento', id=s.sacramentoId) }}">Editar</a>
+        <form method="post"
+              action="{{ url_for('eliminar_sacramento', id=s.sacramentoId) }}"
+              style="display:inline"
+              onsubmit="return confirm('¿Eliminar sacramento?');">
+          <button class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

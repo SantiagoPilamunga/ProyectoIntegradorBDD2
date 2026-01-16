@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+
+  <label>Tipo</label>
+  <input type="text"
+         name="tipo"
+         class="form-control mb-2"
+         value="{{ s.tipo if s else '' }}"
+         required>
+
+  <label>Fecha del Sacramento</label>
+  <input type="date"
+         name="fechaSacramento"
+         class="form-control mb-2"
+         value="{{ s.fechaSacramento if s else '' }}"
+         required>
+
+  <label>Lugar</label>
+  <input type="text"
+         name="lugarSacramento"
+         class="form-control mb-2"
+         value="{{ s.lugarSacramento if s else '' }}"
+         required>
+
+  <label>Padrinos</label>
+  <input type="text"
+         name="padrinos"
+         class="form-control mb-2"
+         value="{{ s.padrinos if s else '' }}"
+         required>
+
+  <label>Catequizando</label>
+  <select name="catequizando" class="form-control mb-3" required>
+    {% for c in catequizandos %}
+      <option value="{{ c.catequizandoId }}"
+        {% if s and s.Catequizando_catequizandoId == c.catequizandoId %}selected{% endif %}>
+        {{ c.nombreCatequizando }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('lista_sacramentos') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

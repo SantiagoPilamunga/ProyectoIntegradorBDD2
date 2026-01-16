@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Rol{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      <input class="form-control mb-3"
+             name="nombre"
+             placeholder="Nombre del rol"
+             value="{{ r.nombreRol if r else '' }}"
+             required>
+
+      <button class="btn btn-primary">
+        {{ 'Actualizar' if r else 'Guardar' }}
+      </button>
+      <a href="{{ url_for('lista_roles') }}" class="btn btn-secondary">
+        Cancelar
+      </a>
+    </form>
+  </div>
+</div>
+{% endblock %}

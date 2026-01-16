@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+
+  <label>Fecha de Evaluación</label>
+  <input type="date"
+         name="fechaEvaluacion"
+         class="form-control mb-2"
+         value="{{ e.fechaEvaluacion if e else '' }}"
+         required>
+
+  <label>Nota</label>
+  <input type="number"
+         step="0.01"
+         name="notaEvaluacion"
+         class="form-control mb-2"
+         value="{{ e.notaEvaluacion if e else '' }}"
+         required>
+
+  <label>Estado</label>
+  <select name="estadoEvaluacion" class="form-control mb-2">
+    <option value="Aprobado" {% if e and e.estadoEvaluacion=='Aprobado' %}selected{% endif %}>Aprobado</option>
+    <option value="Reprobado" {% if e and e.estadoEvaluacion=='Reprobado' %}selected{% endif %}>Reprobado</option>
+    <option value="Pendiente" {% if e and e.estadoEvaluacion=='Pendiente' %}selected{% endif %}>Pendiente</option>
+  </select>
+
+  <label>Observación</label>
+  <input type="text"
+         name="observacionEvaluacion"
+         class="form-control mb-3"
+         value="{{ e.observacionEvaluacion if e else '' }}">
+
+  <label>Inscripción</label>
+  <select name="inscripcion" class="form-control mb-3" required>
+    {% for i, c in inscripciones %}
+      <option value="{{ i.inscripcionId }}"
+        {% if e and e.Inscripcion_inscripcionId == i.inscripcionId %}selected{% endif %}>
+        {{ c.nombreCatequizando }} - Inscripción {{ i.inscripcionId }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('lista_evaluaciones') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+
+  <label>Fecha</label>
+  <input type="date"
+         name="fecha"
+         class="form-control mb-2"
+         value="{{ a.fecha if a else '' }}"
+         required>
+
+  <label>Estado</label>
+  <select name="estado" class="form-control mb-2">
+    <option value="Presente" {% if a and a.estado=='Presente' %}selected{% endif %}>Presente</option>
+    <option value="Ausente" {% if a and a.estado=='Ausente' %}selected{% endif %}>Ausente</option>
+    <option value="Justificado" {% if a and a.estado=='Justificado' %}selected{% endif %}>Justificado</option>
+  </select>
+
+  <label>Observación</label>
+  <input type="text"
+         name="observacion"
+         class="form-control mb-2"
+         value="{{ a.observacion if a else '' }}">
+
+  <label>Inscripción</label>
+  <select name="inscripcion" class="form-control mb-3" required>
+    {% for i, c in inscripciones %}
+      <option value="{{ i.inscripcionId }}"
+        {% if a and a.Inscripcion_inscripcionId == i.inscripcionId %}selected{% endif %}>
+        {{ c.nombreCatequizando }} - Inscripción {{ i.inscripcionId }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('lista_asistencias') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+
+  <label>Ciclo Inicio</label>
+<input type="datetime-local"
+       name="cicloInicio"
+       class="form-control mb-2"
+       value="{{ ins.cicloInicio.strftime('%Y-%m-%dT%H:%M') if ins and ins.cicloInicio else '' }}"
+       required>
+
+<label>Ciclo Fin</label>
+<input type="datetime-local"
+       name="cicloFin"
+       class="form-control mb-2"
+       value="{{ ins.cicloFin.strftime('%Y-%m-%dT%H:%M') if ins and ins.cicloFin else '' }}"
+       required>
+
+
+  <input type="date" name="fechaInscripcion" class="form-control mb-2"
+         value="{{ ins.fechaInscripcion if ins else '' }}" required>
+
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="checkbox" name="certificado"
+           {% if ins and ins.certificadoGenerado %}checked{% endif %}>
+    <label class="form-check-label">Certificado generado</label>
+  </div>
+
+  <select name="catequizando" class="form-control mb-2" required>
+    {% for c in catequizandos %}
+      <option value="{{ c.catequizandoId }}"
+        {% if ins and ins.Catequizando_catequizandoId == c.catequizandoId %}selected{% endif %}>
+        {{ c.nombreCatequizando }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <select name="parroquia" class="form-control mb-2" required>
+  {% for p in parroquias %}
+    <option value="{{ p.parroquiaID }}"
+      {% if ins and ins.Parroquia_parroquiaID == p.parroquiaID %}selected{% endif %}>
+      {{ p.nombreParro }}
+    </option>
+  {% endfor %}
+</select>
+
+
+  <select name="nivel" class="form-control mb-2" required>
+    {% for n in niveles %}
+      <option value="{{ n.nivelId }}"
+        {% if ins and ins.Nivel_nivelId == n.nivelId %}selected{% endif %}>
+        {{ n.nombreNivel }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <select name="catequista" class="form-control mb-3" required>
+    {% for cat in catequistas %}
+      <option value="{{ cat.catequistaId }}"
+        {% if ins and ins.Catequista_catequistaId == cat.catequistaId %}selected{% endif %}>
+        {{ cat.catequistaId }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('lista_inscripciones') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+{% endblock %}

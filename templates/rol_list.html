@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Roles{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Roles</h4>
+  <a class="btn btn-primary" href="{{ url_for('nuevo_rol') }}">Nuevo</a>
+</div>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in roles %}
+    <tr>
+      <td>{{ r.rolId }}</td>
+      <td>{{ r.nombreRol }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning"
+           href="{{ url_for('editar_rol', id=r.rolId) }}">Editar</a>
+
+        <form method="post"
+              action="{{ url_for('eliminar_rol', id=r.rolId) }}"
+              style="display:inline"
+              onsubmit="return confirm('¿Eliminar rol?');">
+          <button class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

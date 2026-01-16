@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Catequistas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Catequistas</h4>
+  <a class="btn btn-primary" href="{{ url_for('nuevo_catequista') }}">Nuevo</a>
+</div>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Teléfono</th>
+      <th>Usuario ID</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in catequistas %}
+    <tr>
+      <td>{{ c.catequistaId }}</td>
+      <td>{{ c.telefonoCatequista }}</td>
+      <td>{{ c.Usuario_usuarioId }}</td>
+      <td>
+        <a href="{{ url_for('editar_catequista', id=c.catequistaId) }}"
+           class="btn btn-sm btn-warning">Editar</a>
+
+        <form action="{{ url_for('eliminar_catequista', id=c.catequistaId) }}"
+              method="post" style="display:inline"
+              onsubmit="return confirm('¿Eliminar catequista?');">
+          <button class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

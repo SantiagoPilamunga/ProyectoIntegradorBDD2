@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Inscripciones</h4>
+  <a class="btn btn-primary" href="{{ url_for('nueva_inscripcion') }}">Nueva</a>
+</div>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Ciclo</th>
+      <th>Fecha</th>
+      <th>Certificado</th>
+      <th>Catequizando</th>
+      <th>Parroquia</th>
+      <th>Nivel</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i, c, p, n, cat in data %}
+    <tr>
+      <td>{{ i.inscripcionId }}</td>
+      <td>{{ i.cicloInicio }} - {{ i.cicloFin }}</td>
+      <td>{{ i.fechaInscripcion }}</td>
+      <td>{{ 'Sí' if i.certificadoGenerado else 'No' }}</td>
+      <td>{{ c.nombreCatequizando }}</td>
+      <td>{{ p.nombreParroquia }}</td>
+      <td>{{ n.nombreNivel }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning"
+           href="{{ url_for('editar_inscripcion', id=i.inscripcionId) }}">Editar</a>
+        <form method="post"
+              action="{{ url_for('eliminar_inscripcion', id=i.inscripcionId) }}"
+              style="display:inline"
+              onsubmit="return confirm('¿Eliminar inscripción?');">
+          <button class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
